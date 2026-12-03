@@ -232,10 +232,10 @@ body{
     border-radius: 6px;
 }
 .badge-date {
-    background-color: #f1f5f9;
-    color: #334155;
-    font-size: 12px;
-    font-weight: 600;
+    background-color: #dde1e5;
+    color: #252f3e;
+    font-size: 13px;
+    font-weight: bold;
     padding: 5px 12px;
     border-radius: 6px;
 }
@@ -250,4 +250,78 @@ body{
     font-size: 15px;
     line-height: 1.6;
     margin-bottom: 24px;
+}
+/*----------------Main---------------*/
+#foot-menu {
+    background-color: #2e7143;
+    width: 100%;
+    min-height: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 60px;
+    gap: 24px;
+}
+
+#foot-menu ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+}
+
+#foot-menu ul li {
+    width: auto;
+}
+
+#foot-menu ul a {
+    display: inline-block;
+    color: rgb(234, 234, 234);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+#foot-menu ul a:hover {
+    color: #ffffff;
+}
+
+#links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#links a {
+    
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #e2e8f0;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+#links a:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+#links a svg {
+    width: 26px;
+    height: 26px;
+}
+
+/* Telefon (Mobil) Görünümü */
+@media (max-width: 768px) {
+    #foot-menu {
+        flex-direction: column;
+        padding: 32px 24px;
+        text-align: center;
+        gap: 20px;
+    }
+
+    #foot-menu ul {
+        flex-wrap: wrap;
+        gap: 16px 24px;
+    }
 }
