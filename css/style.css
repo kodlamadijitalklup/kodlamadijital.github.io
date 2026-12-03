@@ -255,11 +255,11 @@ body{
 #foot-menu {
     background-color: #2e7143;
     width: 100%;
-    min-height: 100px;
+    min-height: 80px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 28px 60px;
+    padding: 24px 60px;
     gap: 24px;
 }
 
@@ -323,5 +323,486 @@ body{
     #foot-menu ul {
         flex-wrap: wrap;
         gap: 16px 24px;
+    }
+}
+/*----------Footer------------------*/
+
+#team-section {
+    padding: 70px 24px;
+    background-color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.team-header {
+    text-align: center;
+    max-width: 650px;
+    margin-bottom: 45px;
+}
+
+.team-header h2 {
+    font-size: 30px;
+    color: #0f172a;
+    margin-bottom: 12px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.team-header h2::after {
+    content: "";
+    width: 55px;
+    height: 4px;
+    background-color: #2e7143;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.team-header p {
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* BENTO GRID */
+.team-bento-grid {
+    max-width: 1000px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+}
+
+.team-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(46, 113, 67, 0.12);
+}
+
+.card-badge {
+    display: inline-block;
+    background-color: #dcfce7;
+    color: #2e7143;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+/* 1. BAŞKAN KARTI (Tam Genişlik) */
+.card-president {
+    grid-column: span 12;
+    background: linear-gradient(135deg, #2e7143 0%, #1e4d2d 100%);
+    color: white;
+    border: none;
+    padding: 36px 40px;
+}
+
+.card-president .card-badge {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.president-info h3 {
+    font-size: 26px;
+    margin-bottom: 4px;
+}
+
+.role-title {
+    display: block;
+    font-size: 15px;
+    color: #bbf7d0;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.advisor-box {
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 14px;
+    color: #f1f5f9;
+}
+
+/* 2. YAZILIM & MEDYA KARTLARI (Yan Yana 6+6 Sütun) */
+.card-unit {
+    grid-column: span 6;
+    border-top: 4px solid #2e7143;
+}
+
+.card-unit h3,
+.card-board h3 {
+    font-size: 21px;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.card-unit > p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* 3. DİVAN KURULU KARTI (Altta Tam Genişlik, Üyeler Yan Yana) */
+.card-board {
+    grid-column: span 12;
+    border-top: 4px solid #1e4d2d;
+}
+
+.card-board h3 {
+    margin-bottom: 18px;
+}
+
+/* ÜYE LİSTELERİ */
+.member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.board-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.member-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 14px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+    font-size: 14px;
+    gap: 8px;
+}
+
+.member-name {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.member-role {
+    font-size: 12px;
+    color: #2e7143;
+    background-color: #dcfce7;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* TELEFON (MOBİL) GÖRÜNÜMÜ */
+@media (max-width: 768px) {
+    .card-president,
+    .card-unit,
+    .card-board {
+        grid-column: span 12;
+        padding: 24px;
+    }
+
+    .board-list {
+        grid-template-columns: 1fr;
+    }
+
+    .member-list li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/*---------Ekip--------------*/
+
+/* ETKİNLİKLER SAYFASI & KART IZGARASI */
+.activities-page {
+    padding: 70px 24px;
+    background-color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-title {
+    text-align: center;
+    max-width: 650px;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: #0f172a;
+    margin-bottom: 12px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title h2::after {
+    content: "";
+    width: 55px;
+    height: 4px;
+    background-color: #2e7143;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.section-title p {
+    color: #475569;
+    font-size: 15px;
+}
+
+/* Kartlar Yan Yana Grid */
+.events-grid {
+    max-width: 1100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+}
+
+.event-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(46, 113, 67, 0.14);
+}
+
+.card-thumb {
+    position: relative;
+    height: 220px;
+    background-color: #f1f5f9;
+    overflow: hidden;
+}
+
+.card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.event-card:hover .card-thumb img {
+    transform: scale(1.04);
+}
+
+.card-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: #2e7143;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 6px;
+}
+
+.card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-date {
+    font-size: 12.5px;
+    color: #2e7143;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.card-body h3 {
+    font-size: 18px;
+    color: #0f172a;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.card-body p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.card-btn {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2e7143;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* DETAY PENCERESİ (MODAL) */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    background-color: #ffffff;
+    max-width: 920px;
+    width: 100%;
+    max-height: 90vh;
+    border-radius: 16px;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    animation: modalFadeIn 0.2s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.2s;
+}
+
+.modal-close:hover {
+    background-color: #2e7143;
+    color: white;
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+}
+
+.modal-poster {
+    background-color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-content {
+    padding: 36px;
+}
+
+.modal-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.badge-primary {
+    background-color: #2e7143;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+}
+
+.badge-secondary {
+    background-color: #dcfce7;
+    color: #2e7143;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 6px;
+}
+
+.modal-content h3 {
+    font-size: 22px;
+    color: #0f172a;
+    line-height: 1.35;
+    margin-bottom: 16px;
+}
+
+.modal-desc p {
+    font-size: 14.5px;
+    color: #475569;
+    line-height: 1.65;
+    margin-bottom: 12px;
+}
+
+.modal-partners {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #334155;
+}
+
+.modal-partners strong {
+    color: #2e7143;
+}
+
+@media (max-width: 768px) {
+    .modal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-poster {
+        max-height: 360px;
+    }
+
+    .modal-content {
+        padding: 24px;
     }
 }
