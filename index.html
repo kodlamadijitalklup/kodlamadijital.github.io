@@ -9,8 +9,10 @@
 </head>
 <body>
     <header>
+        
         <nav id="head-menu">
-            <ul>
+            <button id="menu-toggle" aria-label="Menüyü Aç/Kapat">☰</button>
+            <ul id="nav-links">
                 <li><a href="#"><img src="img/Logo.png" alt="Logo"></a></li>
                 
                 <li><a href="#"> Etkinlikler </a></li>
@@ -21,8 +23,43 @@
         </nav>
     </header>
     <main>
-        
+        <section id="banner">
+            <p>Kodlama ve dijital çözümler klubu</p>
+            <p>Geleceği kodluyoruz, dijital Çözümler Üretiyoruz</p>
+            <a href="#">Daha Fazla Bilgi</a>
+        </section>
+        <section id="activities">
+            <h2>Öne Çıkan Etkinlikler</h2>
+            <div class="activity-card">
+               <div class="activity-badges">
+                <span class="badge-green">YENİ ETKİNLİK</span>
+                <span class="badge-date">19 Ekim - 13 Kasım 2026</span>
+               </div>
+               <h3>Doğu Karadeniz Yeşil Bilişim Zirvesi ve Sürdürülebilir Kodlama Maratonu</h3>
+               <p class="activity-desc">
+            Çevre ve İklim temalı bu zirve, hızlı kodlama maratonu ve fikir çalıştayları ile Gümüşhane Üniversitesi ve Trabzon Üniversitesi iş birliğinde gerçekleşiyor!
+            </p>
+            </div>
+        </section>
     </main>
     <footer></footer>
+
+    <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+        menuToggle.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+    });
+
+    // Mobilde bir linke tıklanınca menüyü otomatik kapat
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("open");
+            menuToggle.textContent = "☰";
+        });
+    });
+</script>
 </body>
 </html>
