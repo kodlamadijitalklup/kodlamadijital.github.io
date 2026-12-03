@@ -251,6 +251,9 @@ body{
     line-height: 1.6;
     margin-bottom: 24px;
 }
+#activities a{
+    text-decoration: none;
+}
 /*----------------Main---------------*/
 #foot-menu {
     background-color: #2e7143;
@@ -527,7 +530,6 @@ body{
 
 /*---------Ekip--------------*/
 
-/* ETKİNLİKLER SAYFASI & KART IZGARASI */
 .activities-page {
     padding: 70px 24px;
     background-color: #f8fafc;
@@ -567,7 +569,6 @@ body{
     font-size: 15px;
 }
 
-/* Kartlar Yan Yana Grid */
 .events-grid {
     max-width: 1100px;
     width: 100%;
@@ -595,7 +596,7 @@ body{
 
 .card-thumb {
     position: relative;
-    height: 220px;
+    height: 260px;
     background-color: #f1f5f9;
     overflow: hidden;
 }
@@ -604,6 +605,7 @@ body{
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
     transition: transform 0.3s ease;
 }
 
@@ -660,7 +662,6 @@ body{
     align-items: center;
 }
 
-/* DETAY PENCERESİ (MODAL) */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -681,12 +682,19 @@ body{
     background-color: #ffffff;
     max-width: 920px;
     width: 100%;
-    max-height: 90vh;
-    border-radius: 16px;
+    max-height: 88vh;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 16px;
     position: relative;
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
     animation: modalFadeIn 0.2s ease;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.modal-box::-webkit-scrollbar {
+    display: none;
 }
 
 @keyframes modalFadeIn {
@@ -722,20 +730,25 @@ body{
 }
 
 .modal-poster {
-    background-color: #f1f5f9;
+    background-color: #f8fafc;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 20px;
+    overflow: hidden;
 }
 
 .modal-poster img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 8px;
     display: block;
 }
 
 .modal-content {
+    background-color: #ffffff;
     padding: 36px;
 }
 
@@ -799,10 +812,17 @@ body{
     }
 
     .modal-poster {
-        max-height: 360px;
+        max-height: none;
+        padding: 16px 16px 8px 16px;
+    }
+
+    .modal-poster img {
+        max-height: 340px;
+        width: auto;
+        max-width: 100%;
     }
 
     .modal-content {
-        padding: 24px;
+        padding: 20px 24px 28px 24px;
     }
 }
